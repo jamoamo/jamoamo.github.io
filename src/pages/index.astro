@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import LibraryCard from '../components/LibraryCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import Footer from '../components/Footer.astro';
+import { libraries } from '../data/libraries';
+import { sideProjects } from '../data/sideProjects';
+import { experience } from '../data/experience';
+import { getLibraryStats } from '../lib/stats';
+
+const librariesWithStats = await Promise.all(
+  libraries.map(async (library) => ({ library, stats: await getLibraryStats(library) })),
+);
+---
+
+<Base>
+  <Header />
+  <main id="main">
+    <section class="section container" aria-labelledby="libraries-title">
+      <h2 id="libraries-title" class="section-title">Open-source libraries</h2>
+      <div class="grid">
+        {librariesWithStats.map(({ library, stats }) => <LibraryCard library={library} stats={stats} />)}
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="section-title">Side projects</h2>
+      <div class="stack">
+        {sideProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+
+    {
+      experience.length > 0 && (
+        <section class="section container" aria-labelledby="experience-title">
+          <h2 id="experience-title" class="section-title">Experience</h2>
+          <ExperienceList items={experience} />
+        </section>
+      )
+    }
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  .stack {
+    display: grid;
+    gap: 1.25rem;
+  }
+</style>

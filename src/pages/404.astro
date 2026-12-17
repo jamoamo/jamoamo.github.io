@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found · jamoamo.dev" noindex>
+  <main id="main" class="container not-found">
+    <p class="code">404</p>
+    <h1>Page not found</h1>
+    <p>That page doesn't exist or has moved.</p>
+    <p><a href="/">Back to jamoamo.dev</a></p>
+  </main>
+</Base>
+
+<style>
+  .not-found {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 6rem;
+  }
+
+  .code {
+    font-family: var(--font-mono);
+    color: var(--accent);
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+</style>

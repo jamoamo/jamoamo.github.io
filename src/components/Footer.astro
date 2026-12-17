@@ -1,0 +1,27 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <p>© {year} jamoamo.dev</p>
+    <p><a href="https://github.com/jamoamo/jamoamo.github.io">Source on GitHub</a></p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: 2rem;
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+</style>

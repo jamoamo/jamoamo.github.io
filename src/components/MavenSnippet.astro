@@ -1,0 +1,118 @@
+---
+import type { Library } from '../data/libraries';
+import Icon from './Icon.astro';
+
+interface Props {
+  library: Library;
+  version: string;
+}
+
+const { library, version } = Astro.props;
+
+const snippet = library.isBom
+  ? `<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>${library.groupId}</groupId>
+      <artifactId>${library.artifactId}</artifactId>
+      <version>${version}</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
+
+<dependency>
+  <groupId>${library.groupId}</groupId>
+  <artifactId>${library.exampleModule}</artifactId>
+</dependency>`
+  : `<dependency>
+  <groupId>${library.groupId}</groupId>
+  <artifactId>${library.artifactId}</artifactId>
+  <version>${version}</version>
+</dependency>`;
+---
+
+<div class="snippet">
+  <div class="bar">
+    <span class="label">Maven{library.isBom ? ' · BOM import' : ''}</span>
+    <button type="button" class="copy" data-copy hidden>
+      <Icon name="copy" size={14} />
+      <span data-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre tabindex="0" aria-label={`Maven dependency for ${library.name}`}><code>{snippet}</code></pre>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    if (!navigator.clipboard) continue;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const code = button.closest('.snippet')?.querySelector('code')?.textContent ?? '';
+      const label = button.querySelector('[data-copy-label]');
+      try {
+        await navigator.clipboard.writeText(code);
+        if (label) label.textContent = 'Copied';
+      } catch {
+        if (label) label.textContent = 'Copy failed';
+      }
+      setTimeout(() => {
+        if (label) label.textContent = 'Copy';
+      }, 2000);
+    });
+  }
+</script>
+
+<style>
+  .snippet {
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--code-bg);
+    color: var(--code-text);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.375rem 0.5rem 0.375rem 0.875rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    font-size: 0.75rem;
+  }
+
+  .label {
+    color: #a3a9b1;
+    font-family: var(--font-mono);
+  }
+
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.5rem;
+    font: inherit;
+    color: var(--code-text);
+    background: transparent;
+    border: 1px solid rgb(255 255 255 / 0.15);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .copy:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .copy[hidden] {
+    display: none;
+  }
+
+  pre {
+    margin: 0;
+    padding: 0.875rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+</style>

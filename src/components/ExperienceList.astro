@@ -1,0 +1,83 @@
+---
+import type { Experience } from '../data/experience';
+
+interface Props {
+  items: Experience[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="timeline">
+  {
+    items.map((item) => (
+      <li class="card entry">
+        <div class="heading">
+          <h3>
+            {item.role} <span class="org">· {item.organisation}</span>
+          </h3>
+          <p class="dates">
+            {item.start} – {item.end ?? 'Present'}
+          </p>
+        </div>
+        <p class="summary">{item.summary}</p>
+        {item.highlights && item.highlights.length > 0 && (
+          <ul class="highlights">
+            {item.highlights.map((h) => (
+              <li>{h}</li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .entry {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 650;
+  }
+
+  .org {
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .dates {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .summary {
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+  }
+
+  .highlights {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+    color: var(--text-muted);
+  }
+</style>
